@@ -12,6 +12,7 @@
 
 ## 📌 Overview
 
+Modern websites are targeted constantly — SQL injection, XSS, bot floods, and credential stuffing are daily realities. Hosting a static site without edge protection means threats reach the origin unchallenged. Without logging and alerting, attacks go completely undetected. A professional portfolio site must be fast, encrypted, hardened, and monitored — because it represents the image of the brand.
 This project demonstrates how to build a **secure, globally distributed static website** using AWS with:
 
 * Private S3 origin (no public access)
