@@ -24,7 +24,7 @@ This project demonstrates how to build a **secure, globally distributed static w
 
 ## 🏗️ Architecture
 
-![Archictural diagram](ArchiecturalDiagram.png)
+![Archicturaldiagram](docs/Archiectural.png)
 
 # 🚀 Deployment (End-to-End)
 
@@ -82,7 +82,7 @@ To validate functionality, add a temporary policy:
 
 ### 📸 Evidence — Direct S3 Access (Not Secure)
 
-![S3 HTTP Site](cloudfronturl.png)
+![S3 HTTP Site](docs/s3.png)
 
 * Site loads via S3 endpoint
 * ❌ Marked **“Not Secure” (HTTP)**
@@ -172,7 +172,7 @@ Using AWS WAF:
 
 ## 📸 Final Result — Secure Production Site
 
-![CloudFront HTTPS Site](Securesite.png)
+![CloudFront HTTPS Site](docs/cloudfront.png)
 
 * 🔐 HTTPS enabled
 * 🛡️ Protected by WAF
