@@ -103,15 +103,44 @@ After confirming the site works:
 ## 4️⃣ Create CloudFront Distribution (OAC Enabled)
 
 Using Amazon CloudFront:
+### Step 1 — Create CloudFront Distribution
 
-* Origin: S3 bucket
-* Enable **Origin Access Control (OAC)**
-* Let CloudFront generate bucket policy
+1. Open CloudFront console → **Create distribution**
+2. **Origin domain:** select the `solarport` S3 bucket from the dropdown
+3. **Origin access:** select **Origin Access Control (OAC)**
+4. Click **Create new OAC** → accept defaults → **Create**
+5. CloudFront will display a banner: *"Copy the policy to update the S3 bucket policy"* → click **Copy policy**
 
-### 🔐 Replace Policy
+### Step 2 — Replace the S3 Bucket Policy
 
-* Remove public policy
-* Apply OAC-generated policy
+This is the critical step. The temporary public policy from Phase 1 is now **deleted and replaced** with the OAC-generated policy that restricts access exclusively to this CloudFront distribution.
+
+
+The generated policy looks like this:
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowCloudFrontServicePrincipal",
+      "Effect": "Allow",
+      "Principal": {
+        "Service": "cloudfront.amazonaws.com"
+      },
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::solarport/*",
+      "Condition": {
+        "StringEquals": {
+          "AWS:SourceArn": "arn:aws:cloudfront::ACCOUNT_ID:distribution/DISTRIBUTION_ID"
+        }
+      }
+    }
+  ]
+}
+```
+
+> **Why this matters:** The S3 bucket now has zero public access. The `Principal` is no longer `"*"` (everyone) — it is `cloudfront.amazonaws.com` scoped to this specific distribution ID. Attempting to access the S3 object URL directly now returns **403 Access Denied**. The only valid path to the content is through CloudFront.
 
 👉 Result:
 
@@ -144,16 +173,6 @@ In GoDaddy:
 * Type: CNAME
 * Host: `resume`
 * Value: CloudFront distribution domain
-
----
-
-## 8️⃣ Enable AWS WAF
-
-Using AWS WAF:
-
-* Create Web ACL
-* Add managed rules
-* Attach to CloudFront
 
 ---
 
